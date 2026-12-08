@@ -49,8 +49,8 @@ jobs:
         run: |
           python3 -c '
           import json, urllib.request
-          domain = "https://elevatednotary.jbdigitalservices.net"
-          host = "elevatednotary.jbdigitalservices.net"
+          domain = "https://elevatednotaryservs.com"
+          host = "elevatednotaryservs.com"
           urls = [
               f"{domain}/",
               f"{domain}/title-lender-solutions",

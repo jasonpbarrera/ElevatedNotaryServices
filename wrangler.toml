@@ -14,7 +14,11 @@ LEAD_NOTIFICATION_EMAIL = "info@jbdigitalservices.net"
 BREVO_SENDER_EMAIL = "info@jbdigitalservices.net"
 DEMO_MODE = "true"
 
-# Temporarily disabled while awaiting client response. Uncomment to re-enable:
+# Uncomment once elevatednotaryservs.com nameservers are active on Cloudflare:
 # [[routes]]
-# pattern = "elevatednotary.jbdigitalservices.net"
+# pattern = "elevatednotaryservs.com"
+# custom_domain = true
+#
+# [[routes]]
+# pattern = "www.elevatednotaryservs.com"
 # custom_domain = true

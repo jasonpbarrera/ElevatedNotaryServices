@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-BASE_URL = "https://elevatednotary.jbdigitalservices.net"
+BASE_URL = "https://elevatednotaryservs.com"
 
 ROUTES = {
     "title-lender-solutions": {

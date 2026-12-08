@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elevatednotary.jbdigitalservices.net/sitemap.xml
+Sitemap: https://elevatednotaryservs.com/sitemap.xml

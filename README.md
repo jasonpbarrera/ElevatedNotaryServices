@@ -3,7 +3,7 @@
 Custom **.NET 10 Blazor WebAssembly + PWA** platform designed and built by **JB Digital Services** (`https://jbdigitalservices.net`) for **Elevated Notary Services** (Cleveland, TN & 50-State Nationwide Signing Coordination).
 
 ## Live Demo Target
-- **Custom Subdomain:** `https://elevatednotary.jbdigitalservices.net`
+- **Custom Subdomain:** `https://elevatednotaryservs.com`
 - **Cloudflare Worker:** `elevated-notary-services` (Cloudflare Workers with Static Assets — Free Tier)
 
 ## Architecture Highlights
