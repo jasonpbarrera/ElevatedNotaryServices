@@ -69,11 +69,13 @@ async function handleLeads(request, env) {
     });
   }
 
+  const gasWebhookUrl = (env.GAS_WEBHOOK_URL || "").trim();
+  const gasWebhookSecret = (env.GAS_WEBHOOK_SECRET || "").trim();
   const brevoApiKey = (env.BREVO_API_KEY || "").trim();
   const isDemoMode = String(env.DEMO_MODE || "").toLowerCase() === "true";
 
-  // Allow demo submissions to succeed gracefully before BREVO_API_KEY is attached
-  if (!brevoApiKey) {
+  // Allow demo submissions to succeed gracefully before an email relay is attached
+  if (!gasWebhookUrl && !brevoApiKey) {
     if (isDemoMode) {
       return new Response(
         JSON.stringify({
@@ -88,7 +90,7 @@ async function handleLeads(request, env) {
         }
       );
     }
-    console.error("Missing BREVO_API_KEY secret.");
+    console.error("Missing GAS_WEBHOOK_URL or BREVO_API_KEY secret.");
     return new Response(null, { status: 500 });
   }
 
@@ -98,6 +100,22 @@ async function handleLeads(request, env) {
     (env.BREVO_SENDER_EMAIL || "").trim() || DEFAULT_SENDER_EMAIL;
 
   const serviceType = input.serviceType.trim() || "Signing / Notary Inquiry";
+  const subject = `[ENS Request] ${serviceType} — ${input.name.trim()}`;
+
+  const textBody = [
+    `New Website Request — ${COMPANY_NAME}`,
+    `Category: ${input.clientCategory.trim()}`,
+    `Name: ${input.name.trim()}`,
+    input.organization.trim() ? `Company / Title Co: ${input.organization.trim()}` : null,
+    `Phone: ${input.phone.trim()}`,
+    `Email: ${input.email.trim()}`,
+    `Service Needed: ${serviceType}`,
+    input.location.trim() ? `Signing Location: ${input.location.trim()}` : null,
+    input.preferredDate.trim() ? `Target Date/Time: ${input.preferredDate.trim()}` : null,
+    `Details: ${input.message.trim() || "No additional notes provided."}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   const htmlBody = `
     <div style='font-family:sans-serif;max-width:620px;color:#0b192c;'>
@@ -120,33 +138,65 @@ async function handleLeads(request, env) {
       </p>
     </div>`;
 
-  const payload = {
-    sender: { name: COMPANY_NAME, email: senderEmail },
-    to: [{ email: recipientEmail, name: COMPANY_NAME }],
-    replyTo: { email: input.email.trim(), name: input.name.trim() },
-    subject: `[ENS Request] ${serviceType} — ${input.name.trim()}`,
-    htmlContent: htmlBody,
-  };
+  if (gasWebhookUrl) {
+    try {
+      const gasResp = await fetch(gasWebhookUrl, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        redirect: "follow",
+        body: JSON.stringify({
+          secret: gasWebhookSecret,
+          subject,
+          replyTo: input.email.trim(),
+          textBody,
+          htmlBody,
+        }),
+      });
 
-  try {
-    const emailResp = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: {
-        "api-key": brevoApiKey,
-        "content-type": "application/json",
-        accept: "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
+      if (!gasResp.ok) {
+        const errBody = await gasResp.text();
+        console.error(`GAS webhook returned ${gasResp.status}: ${errBody}`);
+        return new Response(null, { status: 502 });
+      }
 
-    if (!emailResp.ok) {
-      const errBody = await emailResp.text();
-      console.error(`Brevo returned ${emailResp.status}: ${errBody}`);
+      const gasJson = await gasResp.json().catch(() => null);
+      if (gasJson && gasJson.ok === false) {
+        console.error(`GAS webhook error: ${gasJson.error || "unknown"}`);
+        return new Response(null, { status: 502 });
+      }
+    } catch (err) {
+      console.error("Failed to send inquiry email via Google Apps Script.", err);
       return new Response(null, { status: 502 });
     }
-  } catch (err) {
-    console.error("Failed to send inquiry email via Brevo.", err);
-    return new Response(null, { status: 502 });
+  } else {
+    const payload = {
+      sender: { name: COMPANY_NAME, email: senderEmail },
+      to: [{ email: recipientEmail, name: COMPANY_NAME }],
+      replyTo: { email: input.email.trim(), name: input.name.trim() },
+      subject,
+      htmlContent: htmlBody,
+    };
+
+    try {
+      const emailResp = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+          "api-key": brevoApiKey,
+          "content-type": "application/json",
+          accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!emailResp.ok) {
+        const errBody = await emailResp.text();
+        console.error(`Brevo returned ${emailResp.status}: ${errBody}`);
+        return new Response(null, { status: 502 });
+      }
+    } catch (err) {
+      console.error("Failed to send inquiry email via Brevo.", err);
+      return new Response(null, { status: 502 });
+    }
   }
 
   return new Response(
