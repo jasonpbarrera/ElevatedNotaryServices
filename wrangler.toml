@@ -10,15 +10,14 @@ not_found_handling = "single-page-application"
 run_worker_first = ["/api/*"]
 
 [vars]
-LEAD_NOTIFICATION_EMAIL = "info@jbdigitalservices.net"
+LEAD_NOTIFICATION_EMAIL = "Bhsmith@elevatednotaryservs.com"
 BREVO_SENDER_EMAIL = "info@jbdigitalservices.net"
 DEMO_MODE = "true"
 
-# Uncomment once elevatednotaryservs.com nameservers are active on Cloudflare:
-# [[routes]]
-# pattern = "elevatednotaryservs.com"
-# custom_domain = true
-#
-# [[routes]]
-# pattern = "www.elevatednotaryservs.com"
-# custom_domain = true
+[[routes]]
+pattern = "elevatednotaryservs.com"
+custom_domain = true
+
+[[routes]]
+pattern = "www.elevatednotaryservs.com"
+custom_domain = true
