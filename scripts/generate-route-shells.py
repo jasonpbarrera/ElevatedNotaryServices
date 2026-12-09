@@ -14,7 +14,7 @@ BASE_URL = "https://elevatednotaryservs.com"
 ROUTES = {
     "title-lender-solutions": {
         "title": "Title & Lender Signing Solutions | Elevated Notary Services",
-        "description": "50-state loan signing coordination for title companies, lenders, escrow officers, and attorneys. $1,000,000 E&O insured, background-checked signing agents, and Notary Everyday portal integration.",
+        "description": "50-state loan signing coordination for title companies, lenders, escrow officers, and attorneys. E&O insured, background-checked signing agents, and Signbase portal integration.",
     },
     "services": {
         "title": "Mobile Notary, RON & Individual Services | Elevated Notary Services",
@@ -30,7 +30,7 @@ ROUTES = {
     },
     "about": {
         "title": "About Elevated Notary Services | Brittany & Jimmy Smith — Cleveland, TN",
-        "description": "Meet Brittany and Jimmy Smith, co-owners of Elevated Notary Services in Cleveland, Tennessee. Built on reliability, proactive communication, and $1,000,000 E&O insured signing standards.",
+        "description": "Meet Brittany and Jimmy Smith, co-owners of Elevated Notary Services in Cleveland, Tennessee. Built on reliability, proactive communication, and vetted signing standards.",
     },
     "faqs": {
         "title": "Frequently Asked Questions | Elevated Notary Services",

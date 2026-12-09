@@ -61,7 +61,7 @@ public static class BlogRepository
             ReadTime: "5 min read",
             PublishedDate: "August 2026",
             IsNew: false,
-            Excerpt: "Every real estate closing carries tight funding deadlines. Learn what separates an experienced, $1M E&O insured signing service from an unvetted notary.",
+            Excerpt: "Every real estate closing carries tight funding deadlines. Learn what separates an experienced, vetted signing service from an unvetted notary.",
             Sections: new[]
             {
                 new ArticleSection(
@@ -80,10 +80,10 @@ public static class BlogRepository
                     }
                 ),
                 new ArticleSection(
-                    "Built-In Quality Control & $1,000,000 E&O Coverage",
+                    "Built-In Quality Control & Closing Oversight",
                     new[]
                     {
-                        "With over 6 years of closing experience and $1,000,000 in Errors & Omissions coverage, ENS treats every file with structured oversight — confirming borrower appointments, verifying signing instructions in advance, and reviewing returned packages for apparent completeness before delivery."
+                        "With over 6 years of closing experience and active E&O insurance, ENS treats every file with structured oversight — confirming borrower appointments, verifying signing instructions in advance, and reviewing returned packages for apparent completeness before delivery."
                     }
                 )
             }
