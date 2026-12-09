@@ -7,12 +7,12 @@
   </url>
   <url>
     <loc>https://elevatednotaryservs.com/title-lender-solutions</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://elevatednotaryservs.com/services</loc>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -33,27 +33,27 @@
   <url>
     <loc>https://elevatednotaryservs.com/faqs</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://elevatednotaryservs.com/contact</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://elevatednotaryservs.com/privacy</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://elevatednotaryservs.com/terms</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://elevatednotaryservs.com/resources</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://elevatednotaryservs.com/resources/notarial-certificates-and-risks</loc>
@@ -63,7 +63,7 @@
   <url>
     <loc>https://elevatednotaryservs.com/resources/trusted-notary-signing-agent-cleveland-tn</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://elevatednotaryservs.com/resources/tennessee-notary-ethics-integrity</loc>
@@ -78,17 +78,17 @@
   <url>
     <loc>https://elevatednotaryservs.com/resources/ron-for-title-companies-tennessee</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://elevatednotaryservs.com/resources/mobile-notary-vs-remote-online-notary</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://elevatednotaryservs.com/resources/title-escrow-closing-readiness-checklist</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://elevatednotaryservs.com/resources/estate-planning-poa-signing-guide-tennessee</loc>

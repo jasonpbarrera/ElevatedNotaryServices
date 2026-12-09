@@ -1,0 +1,108 @@
+name: Sync Google Drive Content
+
+on:
+  schedule:
+    # Runs twice daily at 01:00 UTC and 13:00 UTC (8:00 AM & 8:00 PM EST)
+    - cron: '0 1,13 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync_and_deploy:
+    runs-on: ubuntu-latest
+    name: Sync Drive Content & Deploy
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python & Pillow
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow for WebP optimization
+        run: pip install --quiet pillow
+
+      - name: Sync Google Drive Articles & Downloads
+        env:
+          GDRIVE_SYNC_URL: ${{ secrets.GDRIVE_SYNC_URL }}
+          GDRIVE_SYNC_SECRET: ${{ secrets.GDRIVE_SYNC_SECRET }}
+        run: python3 scripts/sync-drive-content.py
+
+      - name: Check for Changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit & Push Synced Content
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Sync published blog articles and downloads from Google Drive"
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Setup .NET SDK
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Cache NuGet Packages
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Publish Blazor Client
+        if: steps.changes.outputs.changed == 'true'
+        run: dotnet publish Client/ElevatedNotaryServices.Client.csproj -c Release -o publish_output -p:ContinuousIntegrationBuild=true
+
+      - name: Generate Per-Route Static SEO Shells
+        if: steps.changes.outputs.changed == 'true'
+        run: python3 scripts/generate-route-shells.py publish_output/wwwroot
+
+      - name: Deploy to Cloudflare Workers
+        if: steps.changes.outputs.changed == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: Submit Sitemap URLs to IndexNow
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          python3 -c '
+          import json, urllib.request, xml.etree.ElementTree as ET
+          tree = ET.parse("Client/wwwroot/sitemap.xml")
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [el.text for el in tree.findall(".//s:loc", ns) if el.text]
+          payload = json.dumps({
+              "host": "elevatednotaryservs.com",
+              "key": "9c4f2a8b1e7d4065a3c9e1f8b2d47a0e",
+              "keyLocation": "https://elevatednotaryservs.com/9c4f2a8b1e7d4065a3c9e1f8b2d47a0e.txt",
+              "urlList": urls
+          }).encode("utf-8")
+          for ep in ["https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"]:
+              try:
+                  req = urllib.request.Request(ep, data=payload, headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "JBDigitalCI/1.0"})
+                  with urllib.request.urlopen(req, timeout=10) as resp:
+                      print(f"Submitted {len(urls)} URLs to {ep}: {resp.status}")
+              except Exception as e:
+                  print(f"Crawler notice ({ep}): {e}")
+          '

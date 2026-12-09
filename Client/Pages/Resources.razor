@@ -104,16 +104,45 @@
                 </article>
             }
         </div>
+
+        @if (DriveBlogData.Downloads.Length > 0)
+        {
+            <div style="margin-top:3rem;">
+                <span class="eyebrow">Printable Guides &amp; Checklists</span>
+                <h2 class="section-title" style="margin-bottom:1.25rem;">Downloadable Resources &amp; PDFs</h2>
+                <div class="grid-3">
+                    @foreach (var doc in DriveBlogData.Downloads)
+                    {
+                        <div class="card">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.6rem;">
+                                <span class="pill" style="font-size:0.74rem; padding:0.25rem 0.65rem;">@doc.FileType</span>
+                                <span style="font-size:0.78rem; color:var(--text-muted);">@doc.UpdatedDate</span>
+                            </div>
+                            <h3 style="font-size:1.2rem; margin-bottom:0.75rem;">@doc.Title</h3>
+                            <div class="card-footer-cta">
+                                <a href="@doc.Url" target="_blank" rel="noopener noreferrer" download="@doc.FileName" class="btn btn-navy btn-sm">Download @doc.FileType ↓</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
     </div>
 </section>
 
 @code {
     private string selectedCategory = "All";
     private string recommender = "title";
-    private readonly string[] categories = { "All", "Title & Lenders", "Signer Guides", "Notary Compliance" };
+
+    private IEnumerable<string> categories =>
+        new[] { "All" }.Concat(
+            BlogRepository.Articles
+                .Select(a => a.Category)
+                .Where(c => !string.IsNullOrWhiteSpace(c))
+                .Distinct(StringComparer.OrdinalIgnoreCase));
 
     private IEnumerable<BlogArticle> FilteredArticles =>
         selectedCategory == "All"
             ? BlogRepository.Articles
-            : BlogRepository.Articles.Where(a => a.Category == selectedCategory);
+            : BlogRepository.Articles.Where(a => string.Equals(a.Category, selectedCategory, StringComparison.OrdinalIgnoreCase));
 }

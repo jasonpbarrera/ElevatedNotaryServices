@@ -11,12 +11,15 @@ public sealed record BlogArticle(
     string PublishedDate,
     bool IsNew,
     string Excerpt,
-    ArticleSection[] Sections
+    ArticleSection[] Sections,
+    string SeoTitle = "",
+    string MetaDescription = "",
+    string Keywords = ""
 );
 
 public static class BlogRepository
 {
-    public static readonly BlogArticle[] Articles =
+    private static readonly BlogArticle[] BuiltInArticles =
     {
         new(
             Slug: "notarial-certificates-and-risks",
@@ -486,6 +489,12 @@ public static class BlogRepository
             }
         )
     };
+
+    public static BlogArticle[] Articles =>
+        DriveBlogData.Articles
+            .Concat(BuiltInArticles.Where(b =>
+                !DriveBlogData.Articles.Any(d => string.Equals(d.Slug, b.Slug, StringComparison.OrdinalIgnoreCase))))
+            .ToArray();
 
     public static BlogArticle? FindBySlug(string slug) =>
         Articles.FirstOrDefault(a => string.Equals(a.Slug, slug, StringComparison.OrdinalIgnoreCase));

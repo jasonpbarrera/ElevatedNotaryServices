@@ -15,9 +15,13 @@
 }
 else
 {
-    <PageTitle>@article.Title | Elevated Notary Services</PageTitle>
+    <PageTitle>@(string.IsNullOrWhiteSpace(article.SeoTitle) ? $"{article.Title} | Elevated Notary Services" : article.SeoTitle)</PageTitle>
     <HeadContent>
-        <meta name="description" content="@article.Excerpt" />
+        <meta name="description" content="@(string.IsNullOrWhiteSpace(article.MetaDescription) ? article.Excerpt : article.MetaDescription)" />
+        @if (!string.IsNullOrWhiteSpace(article.Keywords))
+        {
+            <meta name="keywords" content="@article.Keywords" />
+        }
     </HeadContent>
 
     <section class="page-hero">

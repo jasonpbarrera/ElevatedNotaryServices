@@ -105,7 +105,13 @@ def main():
 
     base_html = index_path.read_text(encoding="utf-8")
 
-    for route, meta in ROUTES.items():
+    routes = dict(ROUTES)
+    drive_routes_path = Path(__file__).resolve().parent / "drive-routes.json"
+    if drive_routes_path.exists():
+        import json
+        routes.update(json.loads(drive_routes_path.read_text(encoding="utf-8")))
+
+    for route, meta in routes.items():
         canonical = f"{BASE_URL}/{route}"
         title = esc_attr(meta["title"])
         desc = esc_attr(meta["description"])
