@@ -160,8 +160,10 @@ async function handleLeads(request, env) {
       }
 
       const gasJson = await gasResp.json().catch(() => null);
-      if (gasJson && gasJson.ok === false) {
-        console.error(`GAS webhook error: ${gasJson.error || "unknown"}`);
+      if (!gasJson || gasJson.ok !== true) {
+        console.error(
+          `GAS webhook returned unexpected response: ${gasJson ? gasJson.error || "ok !== true" : "non-JSON"}`
+        );
         return new Response(null, { status: 502 });
       }
     } catch (err) {
