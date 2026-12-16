@@ -28,12 +28,12 @@ public static class DriveBlogData
             Sections: new[]
             {
                 new ArticleSection(
-                    "Tennessee Notaries: You&#x27;re Commissioned, But Are You Actually Prepared?",
+                    "Tennessee Notaries: You're Commissioned, But Are You Actually Prepared?",
                     new[]
                     {
                         "I remember becoming a notary in 2020.",
                         "I was excited about the opportunity, but I also remember sitting there wondering something that, looking back, should have been easier to answer.",
-                        "How in the world am I supposed to know what I&#x27;m actually doing?",
+                        "How in the world am I supposed to know what I'm actually doing?",
                         "I had my commission. I had my bond. I had my notary supplies.",
                         "But where was the Tennessee-specific training?",
                         "Where was the instruction explaining how to properly perform an acknowledgment, administer an oath, complete a jurat, identify a signer, recognize red flags, or understand what my responsibilities actually were under Tennessee law?",
@@ -46,19 +46,19 @@ public static class DriveBlogData
                     new[]
                     {
                         "Tennessee has a relatively straightforward process for becoming a traditional, in-person notary public.",
-                        "Applicants go through their county&#x27;s commissioning process, which involves the county legislative body and the Governor&#x27;s approval.",
+                        "Applicants go through their county's commissioning process, which involves the county legislative body and the Governor's approval.",
                         "A $10,000 surety bond is also required before a notary can begin performing official duties.",
-                        "There are statutory eligibility requirements, but here&#x27;s where things get interesting.",
+                        "There are statutory eligibility requirements, but here's where things get interesting.",
                         "Tennessee does not currently require traditional, in-person notary applicants to complete a formal education course or pass a notary examination before receiving their commission.",
-                        "That means someone can complete the commissioning process, obtain their seal, and begin performing notarial acts without having demonstrated knowledge of Tennessee&#x27;s notarial laws and procedures through a required training program or examination.",
-                        "And that&#x27;s where I believe we have a problem."
+                        "That means someone can complete the commissioning process, obtain their seal, and begin performing notarial acts without having demonstrated knowledge of Tennessee's notarial laws and procedures through a required training program or examination.",
+                        "And that's where I believe we have a problem."
                     }
                 ),
                 new ArticleSection(
-                    "A Notary Commission Doesn&#x27;t Automatically Mean Notary Knowledge",
+                    "A Notary Commission Doesn't Automatically Mean Notary Knowledge",
                     new[]
                     {
-                        "Let&#x27;s be clear about something.",
+                        "Let's be clear about something.",
                         "There are some incredibly knowledgeable, experienced, and professional notaries in Tennessee.",
                         "Many have invested their own time and money into learning Tennessee law, attending educational programs, purchasing reference materials, and continuing to develop their skills.",
                         "But that education is largely self-directed for traditional notaries.",
@@ -66,27 +66,27 @@ public static class DriveBlogData
                         "Unfortunately, not everyone does.",
                         "And when there is no required educational foundation, the public has very little assurance that the person holding the commission understands the responsibilities associated with it.",
                         "A notary is entrusted with an important public responsibility.",
-                        "We aren&#x27;t simply people who own a stamp.",
+                        "We aren't simply people who own a stamp.",
                         "We are responsible for performing notarial acts according to applicable law, properly identifying signers, administering oaths when required, completing certificates accurately, and recognizing circumstances in which a notarization should not proceed.",
                         "Those responsibilities matter."
                     }
                 ),
                 new ArticleSection(
-                    "What Happens When a Notary Doesn&#x27;t Know What They&#x27;re Doing?",
+                    "What Happens When a Notary Doesn't Know What They're Doing?",
                     new[]
                     {
                         "This is something I hear regularly at Elevated Notary Services.",
-                        "Clients come through our doors explaining that they&#x27;ve already visited another notary.",
-                        "Sometimes it&#x27;s their second attempt at getting the same document notarized.",
-                        "They tell us the previous notary didn&#x27;t know what to do, didn&#x27;t understand the document, completed the certificate incorrectly, or wasn&#x27;t familiar with the type of notarization being requested.",
-                        "Now they&#x27;re starting over.",
+                        "Clients come through our doors explaining that they've already visited another notary.",
+                        "Sometimes it's their second attempt at getting the same document notarized.",
+                        "They tell us the previous notary didn't know what to do, didn't understand the document, completed the certificate incorrectly, or wasn't familiar with the type of notarization being requested.",
+                        "Now they're starting over.",
                         "For the client, that means additional time, frustration, and sometimes additional expenses.",
                         "For a business, attorney, title company, or financial institution waiting on that document, it can mean delays and unnecessary complications.",
                         "And in more serious circumstances, an improperly performed notarization can create legal and financial consequences.",
-                        "Think about the documents that regularly pass across a notary&#x27;s desk:",
-                        "These aren&#x27;t always insignificant pieces of paper.",
+                        "Think about the documents that regularly pass across a notary's desk:",
+                        "These aren't always insignificant pieces of paper.",
                         "They can affect property ownership, financial decisions, family matters, and significant legal rights.",
-                        "A notary who doesn&#x27;t understand the requirements of the requested notarial act may unknowingly create problems that extend far beyond the appointment itself."
+                        "A notary who doesn't understand the requirements of the requested notarial act may unknowingly create problems that extend far beyond the appointment itself."
                     },
                     new[]
                     {
@@ -111,20 +111,20 @@ public static class DriveBlogData
                         "Consider this:",
                         "What happens when someone presents a document involving the transfer of real property?",
                         "Does the notary understand how to properly identify the signer?",
-                        "Do they recognize when something about the transaction doesn&#x27;t seem right?",
+                        "Do they recognize when something about the transaction doesn't seem right?",
                         "Do they understand the difference between witnessing a signature and performing an acknowledgment?",
                         "Do they know when they should refuse to proceed?",
                         "These are not questions that should be answered through guesswork.",
                         "Tennessee has also been examining the broader issue of real estate fraud. In its September 2026 report, the Tennessee Advisory Commission on Intergovernmental Relations (TACIR) cited Tennessee Bureau of Investigation data showing that 185 dwellings were reported stolen across 50 Tennessee counties between 2019 and 2024.",
                         "These figures are not a count of fraudulent notarizations, and they should not be interpreted as proof that inadequate notary education caused those incidents. However, they demonstrate why stronger fraud prevention practices and a better-informed notary workforce deserve attention.",
-                        "<a href=\"https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2026september/2026Sept_Tab3RealEstateFraud_Report.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--navy-900);text-decoration:underline;font-weight:600;\">Read the TACIR report on real estate fraud in Tennessee.</a>",
-                        "TACIR&#x27;s research specifically examined the relationship between notarial practices and real estate fraud prevention.",
+                        "Read the TACIR report on real estate fraud in Tennessee.",
+                        "TACIR's research specifically examined the relationship between notarial practices and real estate fraud prevention.",
                         "The commission recommended stronger notary education, improved identity verification, and more comprehensive journal requirements.",
                         "Education alone will not eliminate fraud, but properly trained notaries are an important part of a stronger prevention system."
                     }
                 ),
                 new ArticleSection(
-                    "Tennessee&#x27;s HB 1923: An Attempt to Address the Education Gap",
+                    "Tennessee's HB 1923: An Attempt to Address the Education Gap",
                     new[]
                     {
                         "In 2026, Tennessee lawmakers considered House Bill 1923, legislation addressing the requirements for becoming a commissioned notary public.",
@@ -141,7 +141,7 @@ public static class DriveBlogData
                         "The proposed changes did not become law.",
                         "As of December 2026, Tennessee still does not require traditional, in-person notary applicants to complete a mandatory education course or pass an examination.",
                         "And that brings us back to the original question.",
-                        "Why are we commissioning individuals to perform an important public function without requiring them to demonstrate that they understand how to perform it?<a href=\"https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1923&amp;GA=114\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--navy-900);text-decoration:underline;font-weight:600;\">View the legislative history of HB 1923</a>"
+                        "Why are we commissioning individuals to perform an important public function without requiring them to demonstrate that they understand how to perform it?View the legislative history of HB 1923"
                     },
                     new[]
                     {
@@ -175,27 +175,27 @@ public static class DriveBlogData
                         "Understanding impartiality, conflicts of interest, unauthorized practice of law, signer willingness, and the importance of following proper procedures.",
                         "6. Recordkeeping and Accountability",
                         "Notaries should understand the importance of documenting their notarial acts and maintaining appropriate records.",
-                        "And education shouldn&#x27;t necessarily end when someone receives their commission.",
+                        "And education shouldn't necessarily end when someone receives their commission.",
                         "Laws change. Procedures evolve. Fraud schemes become more sophisticated.",
                         "Continuing education should be part of maintaining professional competence."
                     }
                 ),
                 new ArticleSection(
-                    "The Responsibility Doesn&#x27;t End With the Commission",
+                    "The Responsibility Doesn't End With the Commission",
                     new[]
                     {
                         "I started in this industry in 2020 with questions.",
-                        "I had to learn, research, invest in education, and figure out how to navigate Tennessee&#x27;s notarial laws.",
-                        "Over the years, I&#x27;ve continued learning because I understand that being a notary means accepting a responsibility that deserves to be taken seriously.",
+                        "I had to learn, research, invest in education, and figure out how to navigate Tennessee's notarial laws.",
+                        "Over the years, I've continued learning because I understand that being a notary means accepting a responsibility that deserves to be taken seriously.",
                         "Today, through Elevated Notary Services, I see firsthand how much proper preparation and knowledge matter.",
                         "I also believe experienced notaries have an opportunity to help raise the standard of our profession.",
                         "We should be sharing knowledge, encouraging education, discussing mistakes, and helping new notaries understand that there is so much more to this profession than obtaining a commission and purchasing a stamp.",
-                        "I don&#x27;t believe every notary who makes a mistake is careless or unprofessional.",
+                        "I don't believe every notary who makes a mistake is careless or unprofessional.",
                         "Sometimes they simply were never taught.",
                         "But that is precisely why education matters.",
                         "Being commissioned gives you the authority to serve. Education helps prepare you to serve responsibly.",
-                        "Tennessee&#x27;s notaries deserve better educational resources, and the public deserves confidence in the people entrusted with this responsibility.",
-                        "It&#x27;s time we started having this conversation.",
+                        "Tennessee's notaries deserve better educational resources, and the public deserves confidence in the people entrusted with this responsibility.",
+                        "It's time we started having this conversation.",
                         "About Elevated Notary Services",
                         "Elevated Notary Services is a professional notary and signing service based in Cleveland, Tennessee, serving individuals, businesses, attorneys, title companies, lenders, and signing-service partners.",
                         "With more than six years of industry experience, we believe professional notarial services begin with knowledge, preparation, and a commitment to doing things correctly. We are also passionate about helping notaries grow their knowledge, strengthen their skills, and approach this profession with confidence and professionalism."
