@@ -103,6 +103,13 @@ def parse_doc(doc: dict) -> dict:
         "read time": "read_time",
     }
 
+    heading_values = {
+        "HEADING_1", "HEADING_2", "HEADING_3", "HEADING_4",
+        "HEADING1", "HEADING2", "HEADING3", "HEADING4",
+        "Heading 1", "Heading 2", "Heading 3", "Heading 4",
+        "TITLE", "SUBTITLE", "Title", "Subtitle",
+    }
+
     for b in blocks:
         btype = b.get("type", "p")
         heading = b.get("heading", "NORMAL")
@@ -110,7 +117,7 @@ def parse_doc(doc: dict) -> dict:
         if not text:
             continue
 
-        if in_meta and btype == "p" and heading == "NORMAL":
+        if in_meta and btype == "p" and heading not in heading_values:
             if text in ("---", "***", "___"):
                 in_meta = False
                 continue
@@ -122,7 +129,7 @@ def parse_doc(doc: dict) -> dict:
             else:
                 in_meta = False
 
-        if heading != "NORMAL":
+        if heading in heading_values:
             in_meta = False
         body_blocks.append(b)
 
@@ -136,14 +143,14 @@ def parse_doc(doc: dict) -> dict:
     published_date = meta.get("published_date") or format_month_year(doc.get("updatedAt", ""))
 
     sections = []
-    cur_heading = title
+    cur_heading = ""
     cur_paras = []
     cur_bullets = []
 
     def flush_section():
         if cur_paras or cur_bullets:
             sections.append({
-                "heading": cur_heading,
+                "heading": cur_heading or title,
                 "paragraphs": list(cur_paras),
                 "bullets": list(cur_bullets),
             })
@@ -152,15 +159,16 @@ def parse_doc(doc: dict) -> dict:
         btype = b.get("type", "p")
         heading = b.get("heading", "NORMAL")
         text = (b.get("text") or "").strip()
+        content = (b.get("html") or text).strip()
         if btype == "li":
-            cur_bullets.append(text)
-        elif heading in ("HEADING_1", "HEADING_2", "HEADING_3", "TITLE", "SUBTITLE"):
+            cur_bullets.append(content)
+        elif heading in heading_values:
             flush_section()
-            cur_heading = text
+            cur_heading = content
             cur_paras = []
             cur_bullets = []
         else:
-            cur_paras.append(text)
+            cur_paras.append(content)
 
     flush_section()
 
@@ -172,19 +180,17 @@ def parse_doc(doc: dict) -> dict:
         })
 
     word_count = sum(
-        len(p.split())
+        len(re.sub(r"<[^>]+>", "", p).split())
         for s in sections
         for p in ([s["heading"]] + s["paragraphs"] + s["bullets"])
     )
     read_mins = max(2, round(word_count / 180))
     read_time = meta.get("read_time") or f"{read_mins} min read"
 
-    first_para = next((p for s in sections for p in s["paragraphs"]), title)
+    first_para = next((re.sub(r"<[^>]+>", "", p) for s in sections for p in s["paragraphs"]), title)
     excerpt = meta.get("excerpt") or (first_para[:200].rstrip() + ("..." if len(first_para) > 200 else ""))
     if not meta_description:
         meta_description = excerpt
-    if not subtitle:
-        subtitle = excerpt
 
     return {
         "drive_id": doc.get("id", ""),
@@ -317,7 +323,8 @@ def write_cs(articles: list, downloads: list) -> None:
             lines.append("            },")
             lines.append(f"            SeoTitle: {cs_str(a['seo_title'])},")
             lines.append(f"            MetaDescription: {cs_str(a['meta_description'])},")
-            lines.append(f"            Keywords: {cs_str(a['keywords'])}")
+            lines.append(f"            Keywords: {cs_str(a['keywords'])},")
+            lines.append("            IsDriveSynced: true")
             art_comma = "," if idx < len(articles) - 1 else ""
             lines.append(f"        ){art_comma}")
         lines.append("    };")

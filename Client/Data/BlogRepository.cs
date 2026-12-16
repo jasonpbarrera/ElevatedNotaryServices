@@ -14,7 +14,8 @@ public sealed record BlogArticle(
     ArticleSection[] Sections,
     string SeoTitle = "",
     string MetaDescription = "",
-    string Keywords = ""
+    string Keywords = "",
+    bool IsDriveSynced = false
 );
 
 public static class BlogRepository

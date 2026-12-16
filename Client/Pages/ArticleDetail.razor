@@ -34,10 +34,16 @@ else
                 <span>@article.ReadTime</span>
             </div>
             <h1>@article.Title</h1>
-            <p>@article.Subtitle</p>
-            <div style="margin-top:1rem; font-size:0.84rem; color:rgba(255,255,255,0.7);">
-                By Elevated Notary Services &bull; @article.PublishedDate
-            </div>
+            @if (!string.IsNullOrWhiteSpace(article.Subtitle))
+            {
+                <p>@article.Subtitle</p>
+            }
+            @if (!article.IsDriveSynced)
+            {
+                <div style="margin-top:1rem; font-size:0.84rem; color:rgba(255,255,255,0.7);">
+                    By Elevated Notary Services &bull; @article.PublishedDate
+                </div>
+            }
         </div>
     </section>
 
@@ -47,26 +53,29 @@ else
                 @foreach (var sec in article.Sections)
                 {
                     <div>
-                        <h2 style="font-size:1.75rem; margin-bottom:0.75rem;">@sec.Heading</h2>
+                        <h2 style="font-size:1.75rem; margin-bottom:0.75rem;">@((MarkupString)sec.Heading)</h2>
                         @foreach (var p in sec.Paragraphs)
                         {
-                            <p style="color:var(--text-body); margin:0 0 0.9rem; font-size:0.98rem;">@p</p>
+                            <p style="color:var(--text-body); margin:0 0 0.9rem; font-size:0.98rem;">@((MarkupString)p)</p>
                         }
                         @if (sec.Bullets is { Length: > 0 })
                         {
                             <ul class="check-list" style="margin-bottom:0.25rem;">
                                 @foreach (var b in sec.Bullets)
                                 {
-                                    <li>@b</li>
+                                    <li>@((MarkupString)b)</li>
                                 }
                             </ul>
                         }
                     </div>
                 }
 
-                <div style="background:var(--stone); border-left:3px solid var(--gold-500); padding:1rem 1.25rem; border-radius:var(--radius-sm); font-size:0.84rem; color:var(--text-muted);">
-                    <strong>Important Legal Disclaimer:</strong> Elevated Notary Services is not a law firm, and our notaries are not attorneys licensed to practice law in the State of Tennessee. This article is for general educational purposes only and does not constitute legal advice.
-                </div>
+                @if (!article.IsDriveSynced)
+                {
+                    <div style="background:var(--stone); border-left:3px solid var(--gold-500); padding:1rem 1.25rem; border-radius:var(--radius-sm); font-size:0.84rem; color:var(--text-muted);">
+                        <strong>Important Legal Disclaimer:</strong> Elevated Notary Services is not a law firm, and our notaries are not attorneys licensed to practice law in the State of Tennessee. This article is for general educational purposes only and does not constitute legal advice.
+                    </div>
+                }
 
                 <div style="display:flex; flex-wrap:wrap; gap:0.75rem; padding-top:0.5rem;">
                     <a href="/request-signing" class="btn btn-gold">Request a Signing</a>
