@@ -28,7 +28,7 @@ public static class DriveBlogData
             Sections: new[]
             {
                 new ArticleSection(
-                    "Tennessee Notaries: You're Commissioned, But Are You Actually Prepared?",
+                    "<em><strong>Tennessee Notaries: You're Commissioned, But Are You Actually Prepared?</strong></em><strong> </strong>",
                     new[]
                     {
                         "I remember becoming a notary in 2020.",
@@ -42,7 +42,7 @@ public static class DriveBlogData
                     }
                 ),
                 new ArticleSection(
-                    "How Do You Become a Notary in Tennessee?",
+                    "<strong>How Do You Become a Notary in Tennessee?</strong>",
                     new[]
                     {
                         "Tennessee has a relatively straightforward process for becoming a traditional, in-person notary public.",
@@ -55,7 +55,7 @@ public static class DriveBlogData
                     }
                 ),
                 new ArticleSection(
-                    "A Notary Commission Doesn't Automatically Mean Notary Knowledge",
+                    "<strong>A Notary Commission Doesn't Automatically Mean Notary Knowledge</strong>",
                     new[]
                     {
                         "Let's be clear about something.",
@@ -72,7 +72,7 @@ public static class DriveBlogData
                     }
                 ),
                 new ArticleSection(
-                    "What Happens When a Notary Doesn't Know What They're Doing?",
+                    "<strong>What Happens When a Notary Doesn't Know What They're Doing?</strong>",
                     new[]
                     {
                         "This is something I hear regularly at Elevated Notary Services.",
@@ -100,7 +100,7 @@ public static class DriveBlogData
                     }
                 ),
                 new ArticleSection(
-                    "The Connection Between Notary Education and Fraud Prevention",
+                    "<strong>The Connection Between Notary Education and Fraud Prevention</strong>",
                     new[]
                     {
                         "This conversation becomes even more important when we look at real estate fraud.",
@@ -117,31 +117,31 @@ public static class DriveBlogData
                         "These are not questions that should be answered through guesswork.",
                         "Tennessee has also been examining the broader issue of real estate fraud. In its September 2026 report, the Tennessee Advisory Commission on Intergovernmental Relations (TACIR) cited Tennessee Bureau of Investigation data showing that 185 dwellings were reported stolen across 50 Tennessee counties between 2019 and 2024.",
                         "These figures are not a count of fraudulent notarizations, and they should not be interpreted as proof that inadequate notary education caused those incidents. However, they demonstrate why stronger fraud prevention practices and a better-informed notary workforce deserve attention.",
-                        "Read the TACIR report on real estate fraud in Tennessee.",
+                        "<a href=\"https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2026september/2026Sept_Tab3RealEstateFraud_Report.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--navy-900);text-decoration:underline;font-weight:600;\">Read the TACIR report on real estate fraud in Tennessee.</a>",
                         "TACIR's research specifically examined the relationship between notarial practices and real estate fraud prevention.",
                         "The commission recommended stronger notary education, improved identity verification, and more comprehensive journal requirements.",
                         "Education alone will not eliminate fraud, but properly trained notaries are an important part of a stronger prevention system."
                     }
                 ),
                 new ArticleSection(
-                    "Tennessee's HB 1923: An Attempt to Address the Education Gap",
+                    "<strong>Tennessee's HB 1923: An Attempt to Address the Education Gap</strong>",
                     new[]
                     {
                         "In 2026, Tennessee lawmakers considered House Bill 1923, legislation addressing the requirements for becoming a commissioned notary public.",
                         "The proposal included several significant changes.",
                         "Among them:",
-                        "Mandatory Education",
+                        "<strong>Mandatory Education</strong>",
                         "Applicants would generally have been required to complete at least six hours of approved notary education.",
-                        "A Written Examination",
+                        "<strong>A Written Examination</strong>",
                         "Applicants would have been required to demonstrate their understanding of the material through an examination.",
-                        "Tennessee-Specific Instruction",
+                        "<strong>Tennessee-Specific Instruction</strong>",
                         "The proposed curriculum covered subjects including:",
                         "The proposal also included changes to bond requirements and mandatory journal recordkeeping.",
                         "However, HB 1923 was taken off notice in the House Civil Justice Subcommittee on March 18, 2026. Its companion legislation, SB 1946, was subsequently assigned to a Senate general subcommittee.",
                         "The proposed changes did not become law.",
-                        "As of December 2026, Tennessee still does not require traditional, in-person notary applicants to complete a mandatory education course or pass an examination.",
+                        "<strong>As of December 2026, Tennessee still does not require traditional, in-person notary applicants to complete a mandatory education course or pass an examination.</strong>",
                         "And that brings us back to the original question.",
-                        "Why are we commissioning individuals to perform an important public function without requiring them to demonstrate that they understand how to perform it?View the legislative history of HB 1923"
+                        "Why are we commissioning individuals to perform an important public function without requiring them to demonstrate that they understand how to perform it?<a href=\"https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1923&amp;GA=114\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--navy-900);text-decoration:underline;font-weight:600;\">View the legislative history of HB 1923</a>"
                     },
                     new[]
                     {
@@ -158,22 +158,22 @@ public static class DriveBlogData
                     }
                 ),
                 new ArticleSection(
-                    "What Should Tennessee Notary Education Look Like?",
+                    "<strong>What Should Tennessee Notary Education Look Like?</strong>",
                     new[]
                     {
                         "I believe every person pursuing a traditional Tennessee notary commission should have access to structured, Tennessee-specific education.",
                         "At a minimum, that education should cover:",
-                        "1. Tennessee Notarial Law",
+                        "<strong>1. Tennessee Notarial Law</strong>",
                         "Notaries need to understand the laws governing their authority, responsibilities, limitations, and permitted notarial acts.",
-                        "2. Identification and Fraud Prevention",
+                        "<strong>2. Identification and Fraud Prevention</strong>",
                         "Understanding satisfactory evidence of identity, recognizing suspicious identification, and knowing when circumstances warrant refusing a notarization.",
-                        "3. Acknowledgments and Jurats",
+                        "<strong>3. Acknowledgments and Jurats</strong>",
                         "These are not interchangeable. Notaries should understand the differences and know how to properly perform each act.",
-                        "4. Document Execution",
+                        "<strong>4. Document Execution</strong>",
                         "Notaries should understand their responsibilities when handling deeds, Powers of Attorney, affidavits, estate documents, and other commonly notarized paperwork.",
-                        "5. Ethical Responsibilities",
+                        "<strong>5. Ethical Responsibilities</strong>",
                         "Understanding impartiality, conflicts of interest, unauthorized practice of law, signer willingness, and the importance of following proper procedures.",
-                        "6. Recordkeeping and Accountability",
+                        "<strong>6. Recordkeeping and Accountability</strong>",
                         "Notaries should understand the importance of documenting their notarial acts and maintaining appropriate records.",
                         "And education shouldn't necessarily end when someone receives their commission.",
                         "Laws change. Procedures evolve. Fraud schemes become more sophisticated.",
@@ -181,7 +181,7 @@ public static class DriveBlogData
                     }
                 ),
                 new ArticleSection(
-                    "The Responsibility Doesn't End With the Commission",
+                    "<strong>The Responsibility Doesn't End With the Commission</strong>",
                     new[]
                     {
                         "I started in this industry in 2020 with questions.",
@@ -193,10 +193,10 @@ public static class DriveBlogData
                         "I don't believe every notary who makes a mistake is careless or unprofessional.",
                         "Sometimes they simply were never taught.",
                         "But that is precisely why education matters.",
-                        "Being commissioned gives you the authority to serve. Education helps prepare you to serve responsibly.",
+                        "<strong>Being commissioned gives you the authority to serve. Education helps prepare you to serve responsibly.</strong>",
                         "Tennessee's notaries deserve better educational resources, and the public deserves confidence in the people entrusted with this responsibility.",
                         "It's time we started having this conversation.",
-                        "About Elevated Notary Services",
+                        "<strong>About Elevated Notary Services</strong>",
                         "Elevated Notary Services is a professional notary and signing service based in Cleveland, Tennessee, serving individuals, businesses, attorneys, title companies, lenders, and signing-service partners.",
                         "With more than six years of industry experience, we believe professional notarial services begin with knowledge, preparation, and a commitment to doing things correctly. We are also passionate about helping notaries grow their knowledge, strengthen their skills, and approach this profession with confidence and professionalism."
                     }
