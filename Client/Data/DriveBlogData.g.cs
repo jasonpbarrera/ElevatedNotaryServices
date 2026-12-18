@@ -17,6 +17,199 @@ public static class DriveBlogData
     public static readonly BlogArticle[] Articles =
     {
         new(
+            Slug: "how-to-stay-in-control-notary-appointment",
+            Title: "How to Stay in Control During Your Notary Appointment",
+            Subtitle: "",
+            Category: "Notary Education",
+            ReadTime: "8 min read",
+            PublishedDate: "December 18, 2026",
+            IsNew: true,
+            Excerpt: "A successful notary appointment requires more than collecting signatures. Learn how to establish expectations, manage the signing environment, communicate with signers, follow hiring company instructions, and perform a thorough quality check from start to finish.",
+            Sections: new[]
+            {
+                new ArticleSection(
+                    "<strong>A Professional Loan Signing Agent's Guide to Managing the Appointment from Start to Finish</strong>",
+                    new[]
+                    {
+                        "One of the biggest lessons I've learned as a Loan Signing Agent is that a successful appointment starts long before the first signature is obtained.",
+                        "Being in control of your appointment doesn't mean being bossy, demanding, or making your signer feel rushed. It means establishing expectations, communicating clearly, and having a process that allows you to guide the appointment from beginning to end.",
+                        "Over time, I've developed a routine that works for me, and it has made a tremendous difference in how smoothly my appointments go.",
+                        "Here is how I approach a signing."
+                    }
+                ),
+                new ArticleSection(
+                    "<strong>1. Start by Establishing Expectations</strong>",
+                    new[]
+                    {
+                        "Once I have received and reviewed the signer's identification, I begin by going over the basic requirements for the appointment.",
+                        "Before we get started, I explain any specific instructions provided by the hiring company.",
+                        "For example:",
+                        "I want the signer to understand these expectations before we begin. It's much easier to establish the rules upfront than to correct mistakes halfway through the appointment."
+                    },
+                    new[]
+                    {
+                        "Blue ink is required.",
+                        "Documents must be dated legibly.",
+                        "Signatures must match the name as printed on the documents.",
+                        "Initials must be completed wherever indicated.",
+                        "Any additional signing requirements must be followed."
+                    }
+                ),
+                new ArticleSection(
+                    "<strong>2. Scan the Signing Environment</strong>",
+                    new[]
+                    {
+                        "This is a small step that can prevent some pretty big headaches.",
+                        "Before laying out my documents, I take a quick look at the signing area.",
+                        "I'm looking for things that could potentially create problems:",
+                        "Let's talk about those pens for a minute!",
+                        "If I see a pen sitting on the table, I don't immediately ask the signer to put it away. Instead, as I'm pulling out my pens, I simply say:",
+                        "&quot;This company would like for the documents to be signed in blue ink. You're welcome to use your own pens if you'd like, as long as they're blue. Otherwise, I have some here that you can use.&quot;",
+                        "Nine times out of ten, the signer will reach for one of my pens.",
+                        "It's a simple, professional way to guide the situation without making anyone uncomfortable.",
+                        "Remember, prevention is much easier than correction!"
+                    },
+                    new[]
+                    {
+                        "Pens already sitting on the table.",
+                        "Open drinks near the documents.",
+                        "Food or other items that could damage paperwork.",
+                        "Limited space to comfortably review and sign documents."
+                    }
+                ),
+                new ArticleSection(
+                    "<strong>3. Know the Signing Instructions Before You Arrive</strong>",
+                    new[]
+                    {
+                        "Never assume that every hiring company wants documents completed the same way.",
+                        "Before every appointment, I review the signing instructions. If something isn't addressed, I reach out to the hiring company for clarification.",
+                        "One area I pay particular attention to is how the signer should execute their signature.",
+                        "Should they:",
+                        "These requirements can vary from one assignment to another.",
+                        "I've had closings where the hiring company wanted the full trust disclosure written out and others where they wanted only the signature.",
+                        "There is no reason to guess.",
+                        "<strong>ALWAYS verify with the hiring company when instructions are unclear.</strong>",
+                        "I promise you, it's different more often than you might think!",
+                        "The same applies to dating documents. I encourage signers to write their dates clearly. The MM/DD/YYYY format is generally a good choice because it reduces ambiguity and is widely accepted, unless the hiring company specifies another format.",
+                        "Taking a few minutes to understand the requirements before arriving can save you from rejected documents, corrections, and unnecessary delays."
+                    },
+                    new[]
+                    {
+                        "Sign their name only?",
+                        "Include trustee verbiage?",
+                        "Include heir verbiage?",
+                        "Include AKA verbiage?",
+                        "Sign the full capacity or representative language exactly as printed beneath the signature line?"
+                    }
+                ),
+                new ArticleSection(
+                    "<strong>4. Present Only the Documents That Require the Signer's Attention</strong>",
+                    new[]
+                    {
+                        "One thing I do during my appointments is keep the signing process organized by presenting only the documents that require the signer's attention.",
+                        "Not every page in a loan package needs to be presented to the borrower during the signing. There are documents such as closing instructions, internal lender or title company paperwork, and other pages that don't require the signer's signature, initials, or review.",
+                        "I don't remove these documents from the package or change the original document order. Instead, as I work through the package, I simply flip those pages into my completed pile and continue with the next document that requires the signer's attention.",
+                        "This keeps the package in its original order while preventing the signer from becoming overwhelmed with paperwork that doesn't require their participation.",
+                        "The signer will receive their copy of the appropriate closing documents and can review the additional paperwork as applicable.",
+                        "<strong>Remember:</strong> Your job is to facilitate the signing efficiently while ensuring every required document is properly completed. Keeping an organized process helps you stay on track and keeps the appointment moving."
+                    }
+                ),
+                new ArticleSection(
+                    "<strong>5. Explain the Purpose of Each Document and Give the Signer Time</strong>",
+                    new[]
+                    {
+                        "When presenting a document, I provide a brief, general explanation of what the document is.",
+                        "I'm not there to interpret legal language, provide legal advice, or explain the financial implications of the agreement. Those questions should be directed to the appropriate lender, title company, or legal professional.",
+                        "I do, however, make sure the signer understands what type of document they are looking at.",
+                        "I also make it clear that they are welcome to review the document before signing.",
+                        "For example:",
+                        "&quot;This document is your Note, It is your promise to pay back the loan and includes your loan information. You're more than welcome to review it. When you're ready, you'll sign on the last page.&quot; ( I like to point at their loan amount, interest rate, first payment date, and their monthly payment)",
+                        "This approach gives the signer an opportunity to review their paperwork without making them feel rushed.",
+                        "It also keeps the appointment moving because the signer knows what is expected and where their attention is needed."
+                    }
+                ),
+                new ArticleSection(
+                    "<strong>6. Never Rush Your Quality Check</strong>",
+                    new[]
+                    {
+                        "Once the final signature has been obtained, I let the signer know that I'm going to perform a quality check.",
+                        "I typically say:",
+                        "&quot;Now that we're finished, I'm just going to go through the package and double-check that we haven't accidentally missed any initials, signatures, dates, or other required information. Please bear with me while I review everything.&quot;",
+                        "And then I take my time.",
+                        "I review EVERY PAGE.",
+                        "I'm checking for:",
+                        "This is not the time to rush because you have another appointment or want to get home.",
+                        "A few extra minutes reviewing the package can save you an additional trip, a correction appointment, or a rejected closing package.",
+                        "Your quality check is one of the most important parts of your appointment."
+                    },
+                    new[]
+                    {
+                        "Missing signatures.",
+                        "Missing initials.",
+                        "Missing dates.",
+                        "Incorrect dates.",
+                        "Illegible dates.",
+                        "Signatures that don't follow the provided instructions.",
+                        "Incomplete notarial certificates.",
+                        "Missing notary information.",
+                        "Any other assignment-specific requirements."
+                    }
+                ),
+                new ArticleSection(
+                    "<strong>7. Explain the Scanback and Shipping Process</strong>",
+                    new[]
+                    {
+                        "After my quality check is complete, I explain what happens next.",
+                        "If scanbacks are required, I let the signer know that I will be scanning the completed documents for the hiring company.",
+                        "I complete my scanbacks and then package the documents in front of the signer.",
+                        "I also explain:",
+                        "I want the signer to understand that their part is complete and that I have a plan for getting their documents where they need to go.",
+                        "This final communication provides reassurance and creates a professional closing experience."
+                    },
+                    new[]
+                    {
+                        "Which courier will be receiving the package.",
+                        "When I plan to drop it off.",
+                        "When the title company or lender should expect to receive the documents."
+                    }
+                ),
+                new ArticleSection(
+                    "<strong>8. Remember: Communication Is Everything</strong>",
+                    new[]
+                    {
+                        "If there is one thing I want you to take away from this article, it's this:",
+                        "<strong>Communication is everything in this industry.</strong>",
+                        "Communication with your hiring company is just as important as communication with your signer.",
+                        "Don't assume. Don't guess. Don't be afraid to ask questions.",
+                        "If instructions are unclear, reach out before the appointment.",
+                        "If something unexpected happens during the signing, communicate with the hiring company.",
+                        "If the signer has questions outside your scope, direct them to the appropriate person.",
+                        "And if something needs to be corrected, address it professionally.",
+                        "You can be friendly, approachable, and personable while still maintaining control of your appointment.",
+                        "You don't have to be intimidating to be respected. You don't have to rush to be efficient. And you certainly don't have to sacrifice professionalism to make someone feel comfortable."
+                    }
+                ),
+                new ArticleSection(
+                    "<strong>Final Thoughts</strong>",
+                    new[]
+                    {
+                        "A successful signing isn't just about getting every signature and initial.",
+                        "It's about managing the entire experience.",
+                        "From the moment you arrive to the moment those documents are packaged and ready for shipment, you should have a process in place.",
+                        "Develop your routine. Learn your hiring companies' requirements. Communicate with confidence. Pay attention to the details.",
+                        "And most importantly, remember that you are the professional facilitating the appointment.",
+                        "Take the lead, stay organized, and make every signing count.",
+                        "<strong>Happy Signing!</strong>",
+                        "<em>Elevated Notary Services</em>"
+                    }
+                )
+            },
+            SeoTitle: "How to Manage a Notary Appointment Like a Professional",
+            MetaDescription: "Learn how to manage a notary appointment with confidence. Discover professional tips for signer communication, document presentation, quality checks, and more.",
+            Keywords: "Managing a Notary Appointment, Loan Signing Agent Tips, Notary Appointment Tips, Loan Signing Agent Best Practices, Notary Signing Procedures, Notary Professionalism, Loan Signing Process",
+            IsDriveSynced: true
+        ),
+        new(
             Slug: "tennessee-notary-education-requirements",
             Title: "Tennessee Notary Education Gap",
             Subtitle: "",
